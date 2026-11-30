@@ -143,7 +143,8 @@ first. Facts about the panel and the fonts are in `firmware/README.md`.
 ## 4. What is shown
 
 - Only values the firmware has. A number without a source in the protocol or the sources is not drawn; a feature not
-  yet built gets no placeholder.
+  yet built gets no placeholder. A measurement card that has no value now (a timing card on a record without a
+  period) shows "---" in grey, never words in the value's white: words there read as a value (issue #5, fw 0.4.4).
 - Every unavailable state has defined text that says why ("FPGA stock 0x1432: no generator, gain calibration not
   possible"), never a blank or a zero.
 - Trust decisions are shown as a residual against a limit ("cores agree, 0.2 code"), not as raw numbers; raw numbers

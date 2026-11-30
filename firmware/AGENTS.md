@@ -8028,3 +8028,13 @@ Owner 2026-11-27, after asking why the two views were left behind ("consistency 
   the wire: the two views' lists themselves.
 - Host test: test_ui, the Spectrum row folded and expanded with all thirteen cards. Tried by the owner on the unit in
   both views (RAM load); no pictures taken.
+
+## 108. Issue #5: a card without a value shows "---" in grey (fw 0.4.4, protocol 1.32 unchanged)
+
+The six timing cards read "no period" in white on a record with fewer than three crossings (fw 0.2.51). The reporter
+found a flat channel's row of words noisy; owner 2026-11-30: "---" in grey. `UI_MEAS_NO_VALUE` (ui_fmt.h) replaces
+`UI_MEAS_NO_PERIOD` in `scope_display_freq` / `_time` / `_duty`; `scope_draw_card` draws a value for which
+`ui_card_no_value()` holds in `UI_CARD_DIM_COLOR` (0x909090), so the Spectrum row, which draws through the same
+function, would grey a "---" too (it has none: THD keeps "f0 too low" / "f0 too high", a reason the user can act on).
+The Frequency response cards draw with their own `card()` and value colours. The reason the old text gave (zoom out to
+see a period) is in the user guide now.

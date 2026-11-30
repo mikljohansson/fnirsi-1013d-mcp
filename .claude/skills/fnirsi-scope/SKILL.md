@@ -89,7 +89,7 @@ the scope is closed by the next request (fw 0.2.78+; the caveat says so: tell th
 The cards along the bottom of the screen are the person's readings: `scope_measures` (fw 0.4.1+) reads them and sets
 them per channel, in order (`ch1=['Freq', '+Duty', 'Vpp']`). Put the two or three that answer the task first (six
 places, shared by the channels; the rest go behind "+N more" unless `expanded=true`) and say which and why. Timing
-cards read "no period" unless the record shows a full period.
+cards show a grey "---" ("no period" before fw 0.4.4) unless the record shows a full period.
 
 ## Grounds
 

@@ -315,7 +315,7 @@ and orders them. Advise before you change: say which readings answer the task (f
 supply rail Vavg and Vpp, for a pulse +Width and Vmax) and put those first. The row has six places shared by the two
 channels (three each with both on, all six for a channel alone); cards beyond them sit behind "+N more" until the
 person taps it or you pass `expanded=true`, which covers the bottom of the trace. Freq, Period, Width and Duty read
-"no period" when the record holds less than one period. For your own numbers use `scope_measure` or `scope_counter`:
+a grey "---" ("no period" before fw 0.4.4) when the record holds less than one period. For your own numbers use `scope_measure` or `scope_counter`:
 the cards are for the person.
 
 ## 5. Grounds: the probe ground is not the USB ground

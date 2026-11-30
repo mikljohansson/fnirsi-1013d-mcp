@@ -89,8 +89,9 @@ The oscilloscope: two channels at up to 200 MSa/s each.
 **Measurement cards.** MEASURES opens "Scope measurements". It offers twelve measurements per channel: Vmax, Vmin,
 Vavg, Vrms, Vpp, Vp, Freq, Period, +Width, -Width, +Duty, -Duty. Choose the source (CH1 or a reference trace) at the
 top of the menu. A new unit shows Freq, Vpp and Vavg on each enabled channel. The cards appear in the order you chose
-them; the number at the top left of each item in the menu is its place. Freq, Period, the widths and the duties read
-"no period" while the record holds fewer than three crossings. The values are taken over the whole record, and Vrms
+them; the number at the top left of each item in the menu is its place. Freq, Period, the widths and the duties show
+a grey "---" while the record holds fewer than three crossings (a flat trace, or a time base too fast to hold a
+period: zoom out). The values are taken over the whole record, and Vrms
 includes the DC level. On the trigger channel Freq, Period, the widths and the duties come from the FPGA's hardware
 counter instead, counted over 100 ms with thresholds that follow the signal (centred between its lowest and highest
 level): at 200 MSa/s, or with a filter or Peak, on every sample; with Filter Off below 200 MSa/s on the samples of the
