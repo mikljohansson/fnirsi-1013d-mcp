@@ -11,6 +11,21 @@ share one version from the first tag on. A release tag `vX.Y.Z` requires both to
 
 ## [Unreleased]
 
+## [0.4.4] - 2026-11-30
+
+A patch release on the same FPGA bitstream, 0x153F (protocol 1.32 unchanged): GitHub issue #5. User-facing notes:
+`docs/release-notes/0.4.4.md`.
+
+### Firmware
+
+- A timing card without a value (Freq, Period, the widths, the duties on a record with fewer than three crossings)
+  shows "---" in grey, where it read "no period" in the value's white (issue #5; owner chose the text and the grey).
+  `UI_MEAS_NO_VALUE`, `ui_card_no_value`, `UI_CARD_DIM_COLOR` (2c9c2f7).
+
+### Host (mcp)
+
+- `scope_measures` and the agent guide name the new placeholder.
+
 ## [0.4.3] - 2026-11-27
 
 A patch release on the same FPGA bitstream, 0x153F (protocol 1.32 unchanged): the Spectrum and Frequency response
