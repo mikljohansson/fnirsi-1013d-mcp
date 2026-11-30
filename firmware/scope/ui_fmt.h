@@ -59,7 +59,12 @@ int    ui_card_fits(const FONTDATA *font, const char *name, const char *value);
 #define UI_MEAS_NDUTY      11
 extern const char *measurement_names[UI_MEAS_COUNT];
 
-//The timing measurements need three crossings in the record; with fewer they say so
-#define UI_MEAS_NO_PERIOD  "no period"
+//The timing measurements need three crossings in the record; with fewer the card has no value: "---" in grey, as
+//bench scopes show it (fw 0.4.4, issue #5; "no period" in white from fw 0.2.51 read as a value and filled a flat
+//channel's cards with words). ui_card_no_value(value) tells the drawer to grey it
+#define UI_MEAS_NO_VALUE   "---"
+#define UI_CARD_DIM_COLOR  0x00909090      //between the card (0x444444) and a value's white
+
+int ui_card_no_value(const char *value);
 
 #endif

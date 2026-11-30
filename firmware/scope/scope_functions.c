@@ -3612,7 +3612,8 @@ void scope_draw_card(uint32 x, uint32 y, uint32 color, const char *name, const c
   display_set_fg_color(BLACK_COLOR);
   display_text(x + UI_CARD_PAD, y + 4, (int8 *)name);
 
-  display_set_fg_color(WHITE_COLOR);
+  //A card without a value ("---") is greyed (fw 0.4.4, issue #5)
+  display_set_fg_color(ui_card_no_value(value) ? UI_CARD_DIM_COLOR : WHITE_COLOR);
   display_text(x + cw + UI_CARD_GAP, y + 4, (int8 *)value);
 }
 
@@ -3735,7 +3736,7 @@ void scope_display_vp(PCHANNELSETTINGS settings)
 
 //----------------------------------------------------------------------------------------------------------------------------------
 //fw 0.2.51: the timing measurements with four significant digits (ui_fmt_sig4); with fewer than three crossings in the
-//record they read "no period" (was "xxxHz" / "xxxs" / "xx%")
+//record they have no value: "---" in grey (fw 0.4.4; "no period" before, "xxxHz" / "xxxs" / "xx%" in 1.00o5)
 
 //----------------------------------------------------------------------------------------------------------------------------------
 //fw-hostdt (firmware/AGENTS.md section 103): the UI's pair and the record on screen. The trace is drawn with the UI's
@@ -3784,7 +3785,7 @@ void scope_display_freq(PCHANNELSETTINGS settings)
   else if(settings->frequencyvalid)
     ui_fmt_sig4(measurementtext, settings->frequency, freq_calc_data[scopesettings.samplerate].freq_scale, "Hz");
   else
-    strcpy(measurementtext, UI_MEAS_NO_PERIOD);
+    strcpy(measurementtext, UI_MEAS_NO_VALUE);
 }
 
 //----------------------------------------------------------------------------------------------------------------------------------
@@ -3798,7 +3799,7 @@ static void scope_display_time(PCHANNELSETTINGS settings, uint32 samples_q16)
     ui_fmt_sig4(measurementtext, (int32)(((uint64)samples_q16 * time_calc_data[scopesettings.samplerate].mul_factor) >> 16),
                 time_calc_data[scopesettings.samplerate].time_scale, "s");
   else
-    strcpy(measurementtext, UI_MEAS_NO_PERIOD);
+    strcpy(measurementtext, UI_MEAS_NO_VALUE);
 }
 
 void scope_display_cycle(PCHANNELSETTINGS settings)
@@ -3824,7 +3825,7 @@ static void scope_display_duty(PCHANNELSETTINGS settings, uint32 part)
   if(settings->frequencyvalid && settings->periodtime)
     ui_fmt_sig4_fixed(measurementtext, (int32)(((uint64)part * 10000) / settings->periodtime), "%");
   else
-    strcpy(measurementtext, UI_MEAS_NO_PERIOD);
+    strcpy(measurementtext, UI_MEAS_NO_VALUE);
 }
 
 void scope_display_duty_plus(PCHANNELSETTINGS settings)

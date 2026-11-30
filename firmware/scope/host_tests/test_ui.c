@@ -66,7 +66,7 @@ static void test_sig4(void)
 //Every name with the longest value it can show fits the 118 px card in the 13 px font; the plan's example has margin
 static void test_cards(void)
 {
-  static const char *values[] = { "-1.234mV", "-21.47kV", "999.9MHz", "1.000kHz", "123.5ns", "100.0%", UI_MEAS_NO_PERIOD };
+  static const char *values[] = { "-1.234mV", "-21.47kV", "999.9MHz", "1.000kHz", "123.5ns", "100.0%", UI_MEAS_NO_VALUE };
   unsigned i, j;
 
   T_EQ(strcmp(measurement_names[UI_MEAS_FREQ], "Freq"), 0);
@@ -930,6 +930,11 @@ static void test_ms_scope_row(void)
     np = ui_ms_spec_row(&sp, sh, 1, 0, rc, &tg);
     T_EQ(np, 4); T_EQ(tg, -1);
   }
+
+  //fw 0.4.4 (issue #5): only the no-value text is greyed
+  T_TRUE(ui_card_no_value(UI_MEAS_NO_VALUE)); T_TRUE(ui_card_no_value("---"));
+  T_TRUE(!ui_card_no_value("--")); T_TRUE(!ui_card_no_value("----")); T_TRUE(!ui_card_no_value(""));
+  T_TRUE(!ui_card_no_value("-1.234mV")); T_TRUE(!ui_card_no_value("less"));
 
   //Settings word 218: the expanded state behind its marker; any other word reads folded
   T_EQ(ui_ms_cards_word(0), 0xCE00); T_EQ(ui_ms_cards_word(1), 0xCE01); T_EQ(ui_ms_cards_word(7), 0xCE01);

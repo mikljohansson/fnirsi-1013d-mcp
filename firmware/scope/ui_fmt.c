@@ -12,6 +12,19 @@ const char *measurement_names[UI_MEAS_COUNT] =
   "Vmax", "Vmin", "Vavg", "Vrms", "Vpp", "Vp", "Freq", "Period", "+Width", "-Width", "+Duty", "-Duty"
 };
 
+int ui_card_no_value(const char *value)
+{
+  const char *p = UI_MEAS_NO_VALUE;
+
+  while(*p && (*p == *value))
+  {
+    p++;
+    value++;
+  }
+
+  return (*p == 0) && (*value == 0);
+}
+
 uint32 ui_text_width(const FONTDATA *font, const char *s)
 {
   uint32 w = 0;

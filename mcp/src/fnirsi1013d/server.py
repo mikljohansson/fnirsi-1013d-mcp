@@ -2581,7 +2581,7 @@ def build_server(cfg: ServerConfig | None = None) -> tuple[FastMCP, Session]:
         shown three each, and a channel with more than three cards takes the places the other leaves unused. Cards
         beyond the places are counted on a '+N more' place, which the person can tap; `expanded` does the same.
         The first cards are the ones that stay visible, so order by importance. Freq, Period, Width and Duty cards
-        read 'no period' when the record holds less than one period: pick a time base that shows two or more.
+        show a grey '---' ('no period' before firmware 0.4.4) when the record holds less than one period: pick a time base that shows two or more.
         Only the screen changes, never the acquisition; the choice is the person's setting too, so tell them what
         you changed. Returns per channel the cards in order, the places it has (`places`), how many are visible
         (`visible`), `hidden`, and `expanded`."""
