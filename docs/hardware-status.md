@@ -2460,3 +2460,15 @@ Newest entries at the bottom. Format: date, who, what, result.
   (the 0.4.2 image), 1631 sectors compared identical, eGON checksum 0x0B10869A. **Not done**: a power cycle from the
   card on 0.4.3; the expanded rows with the MEASURES menu open in Frequency response (`bode_view_cards_refresh` copies
   two rows now); the hardware battery.
+- 2026-11-30 12:10-13:10 (lead, owner at the scope): **issue #5, a card without a value shows a grey "---";
+  v0.4.4 released and on the card.** The reporter confirmed 0.4.2 on their unit on 11-27 (#3 "looks pretty good now",
+  #4 "persistence confirmed"). 2c9c2f7 FEL-loaded (RAM): READ_SCREEN of the card row with both channels on, CH2 flat:
+  CH2's Freq and +Duty read "---" in grey, its Vpp 0V in white; CH1 Freq 201.0Hz, Vpp 0V, +Duty 63.89% (no probe signal
+  at that moment: the timing cards of the trigger channel come from the hardware counter, which counted noise where the
+  record shows 0 V; not followed up). Owner on the unit: "looks good". Release commit db42cf3, local `make gcc10` image
+  d128a80c47969c2b... (835,072 bytes) = CI run 46412109682's. Dry run `v0.4.4-rc1`: release.yml run 46412840783 green,
+  8 assets, SHA256SUMS 7 of 7; rc removed. Tag `v0.4.4`: run 46413723977 green,
+  https://github.com/mikljohansson/fnirsi-1013d-mcp/releases/tag/v0.4.4. `fnirsi1013d-flash --sha256 d128a80c...
+  --persist` at 12:55: backup `backups/sdcard/sd_750-2381_20261130-125558.bin` (the 0.4.3 image), sector 750 verified,
+  eGON checksum 0xA98499E8. Issue #5 answered and closed. **Not done**: a power cycle from the card on 0.4.4; the
+  hardware battery.
